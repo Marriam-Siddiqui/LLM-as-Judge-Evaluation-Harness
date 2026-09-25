@@ -10,13 +10,13 @@ from langchain_core.prompts import ChatPromptTemplate
 
 load_dotenv()
 
-# --- Config (same as Pipeline A, so only retrieval method differs) ---
+# Match Pipeline A so the retrieval method is the main variable.
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 50
 TOP_K = 3
 
 def load_and_chunk(file_path="sample_doc.txt"):
-    """Identical chunking to Pipeline A on purpose — keeps the comparison fair."""
+    """Use the same chunking as Pipeline A for a fair comparison."""
     loader = TextLoader(file_path, encoding="utf-8")
     docs = loader.load()
     splitter = RecursiveCharacterTextSplitter(
@@ -27,13 +27,13 @@ def load_and_chunk(file_path="sample_doc.txt"):
     return chunks
 
 def build_bm25_retriever(chunks):
-    """No embeddings, no vector store — pure keyword/term-frequency matching."""
+    """Build a keyword retriever using BM25 term frequency matching."""
     retriever = BM25Retriever.from_documents(chunks)
     retriever.k = TOP_K
     return retriever
 
 def build_rag_chain(retriever):
-    """Same prompt + same LLM as Pipeline A — only the retriever changes."""
+    """Use the same prompt and model as Pipeline A with a different retriever."""
     llm = ChatGroq(model="openai/gpt-oss-120b", api_key=os.getenv("GROQ_API_KEY"))
 
     prompt = ChatPromptTemplate.from_template(
@@ -52,8 +52,7 @@ def build_rag_chain(retriever):
     return rag_chain
 
 def get_pipeline_b():
-    """Same entry-point shape as get_pipeline_a() — Day 4's batch runner
-    will call both the same way."""
+    """Build and return Pipeline B."""
     chunks = load_and_chunk()
     retriever = build_bm25_retriever(chunks)
     rag_chain = build_rag_chain(retriever)

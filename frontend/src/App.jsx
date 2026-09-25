@@ -73,7 +73,7 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-mark">RE</div>
-        <div className="brand-copy"><strong>RAG Eval</strong><span>Harness / 01</span></div>
+        <div className="brand-copy"><strong>RAG Eval</strong><span>Evaluation workspace</span></div>
         <div className="rail-line" />
         <nav>
           <a className="nav-item active" href="#overview"><span className="nav-icon">01</span>Overview</a>
@@ -85,12 +85,12 @@ function App() {
 
       <main className="main-content">
         <header className="topbar">
-          <div><p className="eyebrow">Evaluation workspace</p><h1>Retrieval, under the microscope.</h1></div>
+          <div><p className="eyebrow">Evaluation workspace</p><h1>See how retrieval holds up.</h1></div>
           <div className="topbar-meta"><span className="live-pill"><i /> Live backend</span><span className="date-label">Auto-updating</span></div>
         </header>
 
         <section className="intro-row" id="overview">
-          <div><p className="section-kicker">LLM-as-judge comparison</p><p className="intro-copy">A clear read on how vector similarity and BM25 keyword retrieval hold up against the same golden questions.</p></div>
+          <div><p className="section-kicker">LLM judge comparison</p><p className="intro-copy">A clear look at how vector similarity and BM25 keyword retrieval perform against the same golden questions.</p></div>
           <div className="winner-note"><span className="winner-number">{bestPipeline === 'Pipeline A' ? 'A' : 'B'}</span><div><span>Leading overall</span><strong>{bestPipeline}</strong></div></div>
         </section>
 
@@ -111,7 +111,7 @@ function App() {
 
         <section className="workspace-grid" id="questions">
           <div className="results-panel">
-            <div className="section-heading results-heading"><div><p className="section-kicker">Golden set / {filtered.length} visible</p><h2>Question results</h2></div><span className="result-count">{pipelineData.length} total</span></div>
+            <div className="section-heading results-heading"><div><p className="section-kicker">Golden set, {filtered.length} visible</p><h2>Question results</h2></div><span className="result-count">{pipelineData.length} total</span></div>
             <div className="controls"><label className="search-box"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search questions" /></label><select value={filter} onChange={(event) => setFilter(event.target.value)}><option value="all">All outcomes</option><option value="wins">A scores higher</option><option value="gaps">B scores higher</option><option value="ties">Tied scores</option></select></div>
             <div className="result-list">{filtered.map((item) => <button className={`result-item ${item.id === selected.id ? 'selected' : ''}`} key={item.id} onClick={() => { setSelectedId(item.id); setShowContext(false) }}><span className="result-index">{String(item.id).padStart(2, '0')}</span><span className="result-question">{item.question}</span><span className={`delta ${item.aScores[0] === item.bScores[0] ? 'neutral' : item.aScores[0] > item.bScores[0] ? 'teal-text' : 'orange-text'}`}>{item.aScores[0] === item.bScores[0] ? '=' : item.aScores[0] > item.bScores[0] ? 'A +' : 'B +'}</span></button>)}</div>
           </div>

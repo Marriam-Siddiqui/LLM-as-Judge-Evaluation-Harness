@@ -11,15 +11,14 @@ from langchain_core.prompts import ChatPromptTemplate
 
 load_dotenv()
 
-# --- Config ---
+# Configuration shared by the baseline pipeline.
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 50
 TOP_K = 3
 PERSIST_DIR = "chroma_db_a"
 
 def load_and_chunk(file_path="sample_doc.txt"):
-    """Naive fixed-size chunking — no semantic splitting, on purpose.
-    Pipeline A is meant to be the plain baseline."""
+    """Split the source into fixed size chunks for the baseline."""
     loader = TextLoader(file_path, encoding="utf-8")
     docs = loader.load()
     splitter = RecursiveCharacterTextSplitter(
@@ -30,7 +29,7 @@ def load_and_chunk(file_path="sample_doc.txt"):
     return chunks
 
 def build_vectorstore(chunks):
-    """Local embeddings via sentence-transformers -> free, no API key needed."""
+    """Create a local vector store with sentence transformer embeddings."""
     embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     vectorstore = Chroma.from_documents(
         documents=chunks,
@@ -39,8 +38,7 @@ def build_vectorstore(chunks):
     return vectorstore
 
 def build_rag_chain(vectorstore):
-    """Plain vector similarity retrieval -> no re-ranking, no hybrid search.
-    This is Pipeline A's whole identity: simple baseline."""
+    """Build the baseline chain with plain vector similarity retrieval."""
     retriever = vectorstore.as_retriever(search_kwargs={"k": TOP_K})
 
     llm = ChatGroq(model="openai/gpt-oss-120b", api_key=os.getenv("GROQ_API_KEY"))
@@ -61,7 +59,7 @@ def build_rag_chain(vectorstore):
     return rag_chain
 
 def get_pipeline_a():
-    """Single entry point Day 4's batch runner will import."""
+    """Build and return Pipeline A."""
     chunks = load_and_chunk()
     vectorstore = build_vectorstore(chunks)
     rag_chain = build_rag_chain(vectorstore)
