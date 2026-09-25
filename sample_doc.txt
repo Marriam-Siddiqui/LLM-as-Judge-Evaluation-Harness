@@ -1,0 +1,22 @@
+Company Remote Work & Expense Policy
+
+Section 1: Remote Work Eligibility
+Employees who have completed at least 90 days of employment are eligible to apply for remote work. Remote work requests must be approved by a direct manager and are reviewed on a quarterly basis. Employees on a Performance Improvement Plan (PIP) are not eligible for remote work during the PIP period.
+
+Section 2: Work Hours
+Remote employees must be available during core hours of 11:00 AM to 4:00 PM in their local time zone. Outside of core hours, employees may set their own schedule as long as they complete 8 hours per working day.
+
+Section 3: Equipment Policy
+The company provides a one-time equipment stipend of $600 for remote employees to purchase a monitor, chair, or desk. This stipend can only be claimed once per employee and must be used within 60 days of remote work approval. Laptops are provided directly by IT and are not covered under this stipend.
+
+Section 4: Internet Reimbursement
+Remote employees are eligible for a monthly internet reimbursement of $40. Reimbursement requests must be submitted by the 5th of the following month through the expense portal. Late submissions are not reimbursed.
+
+Section 5: Travel Expense Policy
+Employees traveling for work-related purposes are reimbursed for economy-class flights, standard hotel accommodation, and meals up to $50 per day. Alcohol is not covered under the meal allowance. All travel must be pre-approved by a manager at least 7 days in advance, except in emergency situations.
+
+Section 6: Data Security for Remote Work
+Remote employees must use a company-issued VPN when accessing internal systems. Personal devices are not permitted to access the internal HR or Finance systems under any circumstances. Any security incident must be reported to the IT Security team within 24 hours of discovery.
+
+Section 7: Performance Reviews
+Performance reviews for remote employees occur twice a year, in June and December. Remote employees are evaluated using the same criteria as in-office employees, with additional emphasis on asynchronous communication and documentation quality.
