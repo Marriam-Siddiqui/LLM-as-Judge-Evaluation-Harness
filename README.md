@@ -37,6 +37,14 @@ frontend/                React and Vite dashboard
 requirements.txt         Python dependencies
 ```
 
+## Technology
+
+- Backend: Python and FastAPI
+- Retrieval: Chroma, sentence-transformers, and BM25
+- Model provider: Groq
+- Frontend: React and Vite
+- Evaluation: LLM-based answer and retrieval metrics
+
 ## Requirements
 
 * Python 3.10 or newer
